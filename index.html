@@ -80,5 +80,22 @@ footer a{color:inherit}
   Kérdésed van? <a href="mailto:support@getrepairfinder.xyz">support@getrepairfinder.xyz</a><br>
   A képernyőképek illusztrációk. A Google Play a Google LLC védjegye.
 </div></footer>
+<script>
+(function(){
+  try{
+    var ua=navigator.userAgent||'';
+    var os=/android/i.test(ua)?'android':(/iphone|ipad|ipod/i.test(ua)?'ios':'other');
+    var base='https://api.getrepairfinder.xyz/lp';
+    function ping(e){
+      var url=base+'?e='+e+'&os='+os+'&t='+Date.now();
+      try{ if(window.fetch){ fetch(url,{method:'GET',mode:'no-cors',keepalive:true,credentials:'omit'}); return; } }catch(x){}
+      try{ new Image().src=url; }catch(x){}
+    }
+    ping('view');
+    var links=document.querySelectorAll('a.btn');
+    for(var i=0;i<links.length;i++){ links[i].addEventListener('click',function(){ ping('play'); }); }
+  }catch(x){}
+})();
+</script>
 </body>
 </html>
